@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAN HOCAM</title>
+</head>
+<style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0; /* Hafif gri arka plan */
+            font-family: Arial, sans-serif;
+            overflow: hidden; /* Konfetilerin rahatça çıkması için */
+        }
+
+        #surprizButonu {
+            padding: 15px 30px;
+            font-size: 24px;
+            cursor: pointer;
+            background-color: #ff6347; /* Domates kırmızısı */
+            color: white;
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.3s ease, transform 0.1s ease;
+        }
+
+        #surprizButonu:hover {
+            background-color: #e5533c;
+            transform: scale(1.05);
+        }
+
+        #surprizButonu:active {
+            transform: scale(0.98);
+        }
+
+        #mesaj {
+            font-size: 36px;
+            color: #3cb371; /* Orta deniz yeşili */
+            font-weight: bold;
+            text-align: center;
+            margin-top: 20px;
+            opacity: 0; /* Başlangıçta gizli */
+            transform: translateY(20px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        #mesaj.goster {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Konfeti için CSS (Basit bir konfeti efekti oluşturur) */
+        .konfeti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: currentColor;
+            opacity: 0.8;
+            border-radius: 50%;
+            pointer-events: none; /* Üzerine tıklanmasını engelle */
+            animation: dusme 3s ease-in forwards;
+        }
+
+        @keyframes dusme {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+    </style>
+<body>
+    <button id="surprizButonu">Tıkla ve Sürprizi Gör!</button>
+
+    <div id="mesaj">İYİ Kİ VARSINIZ AŞKIN HOCAM, CANSINIZ ❤️</div>
+
+    <script>
+        document.getElementById('surprizButonu').addEventListener('click', function() {
+            // Butonu kaybet
+            this.style.display = 'none';
+
+            // Mesajı göster
+            const mesajDiv = document.getElementById('mesaj');
+            mesajDiv.classList.add('goster');
+
+            // Konfeti efektini başlat
+            konfetiPatlat();
+        });
+
+        function konfetiPatlat() {
+            const renkler = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff']; // Konfeti renkleri
+            const konfetiSayisi = 100;
+
+            for (let i = 0; i < konfetiSayisi; i++) {
+                const konfeti = document.createElement('div');
+                konfeti.classList.add('konfeti');
+
+                // Rastgele renk seç
+                konfeti.style.backgroundColor = renkler[Math.floor(Math.random() * renkler.length)];
+
+                // Rastgele başlangıç pozisyonu ve boyut
+                konfeti.style.left = Math.random() * window.innerWidth + 'px';
+                konfeti.style.top = Math.random() * window.innerHeight * 0.2 + 'px'; // Ekranın üst kısmından başlasın
+                konfeti.style.width = Math.random() * 10 + 5 + 'px';
+                konfeti.style.height = konfeti.style.width;
+                
+                // Rastgele animasyon gecikmesi
+                konfeti.style.animationDelay = Math.random() * 2 + 's';
+
+                document.body.appendChild(konfeti);
+
+                // Konfetiler bittikten sonra temizle
+                setTimeout(() => {
+                    konfeti.remove();
+                }, 5000);
+            }
+        }
+    </script>
+</body>
+</html>
